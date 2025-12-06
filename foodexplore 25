@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodXplore'25 | International Symposium</title>
+    <style>
+        /* General Styles */
+        :root {
+            --primary-color: #2E7D32; /* Agricultural Green */
+            --secondary-color: #1565C0; /* TNAU Blue tone */
+            --light-bg: #f4f4f4;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 { margin: 0; font-size: 1.5rem; }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li { margin-left: 20px; }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: #ffeb3b; }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1599587449557-25d2c803855a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        #hero h2 { font-size: 1.5rem; font-weight: 300; margin-bottom: 20px; }
+        #hero .date-venue { font-size: 1.2rem; background: rgba(46, 125, 50, 0.8); padding: 10px 20px; border-radius: 5px; }
+
+        /* Sections */
+        section { padding: 60px 0; }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        /* About Section */
+        #about { background: var(--white); }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Themes Grid */
+        #themes { background: var(--light-bg); }
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .theme-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        /* Important Dates */
+        .dates-box {
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .date-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+        .date-item:last-child { border-bottom: none; }
+        .highlight { color: #d32f2f; font-weight: bold; }
+
+        /* Registration Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--white);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th { background-color: var(--primary-color); color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+
+        /* Banking Info */
+        .bank-info {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            text-align: left;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            nav ul { flex-direction: column; text-align: center; }
+            nav ul li { margin: 10px 0; }
+            #hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <h1>FoodXplore'25</h1>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#themes">Themes</a></li>
+                <li><a href="#dates">Dates</a></li>
+                <li><a href="#registration">Registration</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div id="hero">
+            <h1>Safe, Standard, Sustainable</h1>
+            <h2>Transforming Food Processing for a Healthier Tomorrow</h2>
+            <div class="date-venue">
+                <p><strong>📅 January 29 & 30, 2026</strong></p>
+                <p>📍 Anna Auditorium, TNAU, Coimbatore, India</p>
+            </div>
+            <br>
+            <a href="#registration" style="background: #ffeb3b; color: #333; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">Register Now</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About the Conference</h2>
+            <div class="about-grid">
+                <div>
+                    <h3>Overview</h3>
+                    <p>The International Symposium serves as a vibrant platform uniting researchers, academicians, industry leaders, and policymakers. This two-day event fosters interdisciplinary collaboration and catalyzes transformative innovations in food processing aligning with global goals for health, safety, and sustainability.</p>
+                </div>
+                <div>
+                    <h3>Organized By</h3>
+                    <p><strong>Department of Food Process Engineering</strong><br>
+                    Agricultural Engineering College and Research Institute<br>
+                    Tamil Nadu Agricultural University (TNAU)<br>
+                    Coimbatore - 641 003, Tamil Nadu, India.</p>
+                    <p><em>In Nov 2024, the department received the "Best Centre Award - First Position" by ICAR.</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="themes">
+        <div class="container">
+            <h2 class="section-title">Conference Themes</h2>
+            <div class="theme-grid">
+                <div class="theme-card">
+                    <h3>⚙ Machinery</h3>
+                    <p>Advances in Food Processing and Post-Harvest Machinery</p>
+                </div>
+                <div class="theme-card">
+                    <h3>💡 Innovation</h3>
+                    <p>Innovative Technologies in Food Processing</p>
+                </div>
+                <div class="theme-card">
+                    <h3>📦 Packaging</h3>
+                    <p>Sustainable Food Packaging and Preservation</p>
+                </div>
+                <div class="theme-card">
+                    <h3>🥗 Nutrition</h3>
+                    <p>Functional Foods for Nutritional Security</p>
+                </div>
+                <div class="theme-card">
+                    <h3>♻ Circular Economy</h3>
+                    <p>Valorisation of agro residues & Climate Smart Agriculture</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dates">
+        <div class="container">
+            <h2 class="section-title">Important Dates</h2>
+            <div class="dates-box">
+                <div class="date-item">
+                    <span>Abstract Submission Deadline</span>
+                    <span class="highlight">10.01.2026</span>
+                </div>
+                <div class="date-item">
+                    <span>Early Bird Registration</span>
+                    <span class="highlight">10.01.2026</span>
+                </div>
+                <div class="date-item">
+                    <span>Notification of Acceptance</span>
+                    <span class="highlight">15.01.2026</span>
+                </div>
+                <div class="date-item">
+                    <span>Full Paper Submission</span>
+                    <span class="highlight">20.01.2026</span>
+                </div>
+                <div class="date-item">
+                    <span>Conference Dates</span>
+                    <span class="highlight">29 & 30.01.2026</span>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px;">
+                <em>Abstracts (Max 300 words) to be submitted via email to the Technical Director.</em>
+            </p>
+        </div>
+    </section>
+
+    <section id="registration">
+        <div class="container">
+            <h2 class="section-title">Registration Fees</h2>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Early Bird (Before 10.01.26)</th>
+                            <th>Regular (After Deadline)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Students</td>
+                            <td>₹ 1,000</td>
+                            <td>₹ 1,500</td>
+                        </tr>
+                        <tr>
+                            <td>Research Scholars</td>
+                            <td>₹ 2,000</td>
+                            <td>₹ 2,500</td>
+                        </tr>
+                        <tr>
+                            <td>Faculty / Scientist</td>
+                            <td>₹ 5,000</td>
+                            <td>₹ 6,000</td>
+                        </tr>
+                        <tr>
+                            <td>Corporate / Entrepreneurs</td>
+                            <td>₹ 8,000</td>
+                            <td>₹ 10,000</td>
+                        </tr>
+                        <tr>
+                            <td>International Delegates</td>
+                            <td>$ 150</td>
+                            <td>$ 200</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bank-info">
+                <h3>🏦 Bank Payment Details</h3>
+                <p><strong>Account Name:</strong> Food Explore</p>
+                <p><strong>Account Number:</strong> 31412300553</p>
+                <p><strong>Bank:</strong> State Bank of India (TNAU Branch)</p>
+                <p><strong>IFSC Code:</strong> SBIN0002274</p>
+                <p><strong>MICR Code:</strong> 641002005</p>
+                <p><em>Payments can be made via NEFT/IMPS/Net Banking/UPI.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background-color: #333; color: white;">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Contact Us</h2>
+            <div class="footer-grid">
+                <div>
+                    <h4>Organizing Secretary</h4>
+                    <p><strong>Dr. M. Balakrishnan</strong><br>
+                    Professor and Head, Dept of FPE<br>
+                    Email: bala_tnau@tnau.ac.in<br>
+                    Mobile: 98420 10693</p>
+                </div>
+                <div>
+                    <h4>Joint Organizing Secretaries</h4>
+                    <p><strong>Dr. A. Ramalakshmi</strong><br>
+                    Email: ramalakshmi.a@tnau.ac.in<br>
+                    Mobile: 9994060865</p>
+                    <p><strong>Dr. M. Anand</strong><br>
+                    Email: anandhort@gmail.com<br>
+                    Mobile: 8870222090</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 FoodXplore'25 - Tamil Nadu Agricultural University. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
